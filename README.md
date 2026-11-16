@@ -37,3 +37,10 @@ Van en `.env.local` (ignorado por git), nunca en archivos versionados:
 `SUPABASE_SERVICE_ROLE_KEY` (esta última es solo de servidor, jamás con
 prefijo `NEXT_PUBLIC_`). `SUPABASE_DB_URL` es la cadena de conexión para
 migraciones, solo local. `.env.example` lista los nombres sin valores.
+
+## Base de datos
+
+Aplicar migraciones: `npx supabase db push --db-url "$SUPABASE_DB_URL"`.
+Regenerar tipos: `npm run db:types`.
+Ejecutar pruebas de integración: `npm run test:integration`.
+Definir en `.env.local`: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` y `SUPABASE_DB_URL`.
