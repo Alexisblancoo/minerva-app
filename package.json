@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "db:types": "node scripts/db-types.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
