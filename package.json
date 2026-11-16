@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:integration": "vitest run --config vitest.integration.config.ts",
-    "db:types": "node scripts/db-types.mjs"
+    "db:types": "node scripts/db-types.mjs",
+    "admin:alta": "node scripts/admin/alta-gimnasio.ts",
+    "admin:demo": "node scripts/admin/demo.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
