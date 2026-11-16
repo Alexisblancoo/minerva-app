@@ -107,6 +107,12 @@ npm run test:integration                            # probar el aislamiento
 - **Alta de gimnasios y usuarios:** por ahora solo con la service role, desde scripts de admin.
 - **17 pruebas de integración** intentan cruzar datos entre gimnasios y confirman con el cliente admin que nada cambió.
 
+## Administración
+
+`npm run admin:alta -- --nombre "Gimnasio X" --telefono +59170000000 --dueno dueno@correo.com [--recepcion r1@correo.com ...]` crea el gimnasio y sus cuentas.
+`npm run admin:demo` crea las cuentas de demostración; `npm run admin:demo -- --reset` las recrea.
+Las contraseñas temporales aparecen una sola vez al finalizar el alta: guardalas en ese momento.
+
 ## Fechas y zona horaria
 
 Se guarda en UTC (`timestamptz`). Las vigencias son `date` y se calculan en **America/La_Paz**: un pago a las 22:00 en Bolivia cuenta para ese día, aunque en UTC ya sea el siguiente. La lógica vive en `src/lib/vigencia/` y sus pruebas pasan en cualquier zona horaria.
