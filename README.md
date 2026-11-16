@@ -30,9 +30,11 @@ En construcción: **Hito 1** (base multi-tenant, login y seguridad).
 
 | Listo | Pendiente en el Hito 1 |
 | --- | --- |
-| Next.js + shadcn/ui, PWA instalable, Login | Guardas por rol y proxy de sesión |
-| Variables de entorno validadas y clientes de Supabase | Alta de gimnasios y datos de demostración |
-| Tablas `tenants` y `tenant_users` con RLS | Estructura de pantallas por rol |
+| Next.js + shadcn/ui, PWA instalable | Guardas por rol y proxy de sesión |
+| Variables de entorno validadas y clientes de Supabase | Estructura de pantallas por rol |
+| Tablas `tenants` y `tenant_users` con RLS, revisadas por un segundo agente | Verificación final del hito |
+| Login con correo y contraseña | |
+| Alta de gimnasios y gimnasio de demostración | |
 | Cálculo de vigencias en hora de Bolivia | |
 | Integración continua en GitHub Actions | |
 
@@ -105,7 +107,7 @@ npm run test:integration                            # probar el aislamiento
 - **Pertenencia y rol** se resuelven con funciones del esquema `private`, que no expone la API.
 - **Usuarios autenticados:** solo lectura, más modificar `nombre` y `telefono_contacto` de su gimnasio si son dueños. Sin `TRUNCATE`, `TRIGGER` ni `REFERENCES`, tampoco en tablas futuras.
 - **Alta de gimnasios y usuarios:** por ahora solo con la service role, desde scripts de admin.
-- **17 pruebas de integración** intentan cruzar datos entre gimnasios y confirman con el cliente admin que nada cambió.
+- **Pruebas de integración** (aislamiento, revisión adversaria, login y alta) intentan cruzar datos entre gimnasios y confirman con el cliente admin que nada cambió.
 
 ## Administración
 
