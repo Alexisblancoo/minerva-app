@@ -30,10 +30,10 @@ En construcción: **Hito 1** (base multi-tenant, login y seguridad).
 
 | Listo | Pendiente en el Hito 1 |
 | --- | --- |
-| Next.js + shadcn/ui, PWA instalable | Login y sesión |
-| Variables de entorno validadas y clientes de Supabase | Guardas por rol y proxy de sesión |
-| Tablas `tenants` y `tenant_users` con RLS | Alta de gimnasios y datos de demostración |
-| Cálculo de vigencias en hora de Bolivia | Estructura de pantallas por rol |
+| Next.js + shadcn/ui, PWA instalable, Login | Guardas por rol y proxy de sesión |
+| Variables de entorno validadas y clientes de Supabase | Alta de gimnasios y datos de demostración |
+| Tablas `tenants` y `tenant_users` con RLS | Estructura de pantallas por rol |
+| Cálculo de vigencias en hora de Bolivia | |
 | Integración continua en GitHub Actions | |
 
 ## Stack
