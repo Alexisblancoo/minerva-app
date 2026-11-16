@@ -37,3 +37,8 @@ Van en `.env.local` (ignorado por git), nunca en archivos versionados:
 `SUPABASE_SERVICE_ROLE_KEY` (esta última es solo de servidor, jamás con
 prefijo `NEXT_PUBLIC_`). `SUPABASE_DB_URL` es la cadena de conexión para
 migraciones, solo local. `.env.example` lista los nombres sin valores.
+
+## Integración continua
+
+GitHub Actions corre `npm ci`, `npm run typecheck`, `npm run lint`, `npm run test` y `npm run build` en cada push a cualquier rama y en cada pull request contra `main`.
+El workflow está en `.github/workflows/ci.yml` y no usa secretos ni variables de entorno.
