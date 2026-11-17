@@ -30,7 +30,7 @@ En construcción: **Hito 1** (base multi-tenant, login y seguridad).
 
 | Listo | Pendiente en el Hito 1 |
 | --- | --- |
-| Next.js + shadcn/ui, PWA instalable | Guardas por rol y proxy de sesión |
+| Next.js + shadcn/ui, PWA instalable, guardas por rol y proxy de sesión | |
 | Variables de entorno validadas y clientes de Supabase | Estructura de pantallas por rol |
 | Tablas `tenants` y `tenant_users` con RLS, revisadas por un segundo agente | Verificación final del hito |
 | Login con correo y contraseña | |
