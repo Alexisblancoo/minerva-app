@@ -1,32 +1,16 @@
 import { Suspense } from "react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { cerrarSesion } from "@/lib/auth/acciones";
-import { getUsuarioActual } from "@/lib/auth/sesion";
+import { redirect } from "next/navigation";
+import { getContexto } from "@/lib/auth/contexto";
+import { rutaInicio } from "@/lib/auth/permisos";
 
-async function EstadoSesion() {
-  const usuario = await getUsuarioActual();
-  return (
-    <section className="flex flex-col items-center gap-4" aria-live="polite">
-      {usuario ? (
-        <>
-          <p>Sesión iniciada como {usuario.email}</p>
-          <form action={cerrarSesion}><Button type="submit">Cerrar sesión</Button></form>
-        </>
-      ) : (
-        <Button asChild><Link href="/login">Entrar</Link></Button>
-      )}
-    </section>
-  );
+async function InicioProtegido() {
+  const contexto = await getContexto();
+  if (!contexto) redirect("/login");
+  if (contexto === "sin-membresia") redirect("/sin-acceso");
+  redirect(rutaInicio(contexto.rol));
+  return null;
 }
 
 export default function Home() {
-  return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 px-4 py-10">
-      <h1 className="text-3xl font-semibold tracking-tight">Minerva</h1>
-      <Suspense fallback={<p>Verificando sesión…</p>}>
-        <EstadoSesion />
-      </Suspense>
-    </main>
-  );
+  return <Suspense fallback={<main className="p-6">Cargando…</main>}><InicioProtegido /></Suspense>;
 }
