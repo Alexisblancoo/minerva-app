@@ -34,3 +34,16 @@ valen para todo agente que trabaje en este repo.
   merge a main.
 - Si algo de la orden es ambiguo o imposible, no improvises:
   anotalo en "qué no pudiste hacer" de la entrega.
+
+## Identidad visual
+- Antes de crear o tocar cualquier pantalla o componente, leé DESIGN.md
+  (mundo "afiche de velada") y PRODUCT.md.
+- Solo tokens del tema (bg-background, text-foreground, bg-foreground,
+  text-muted-foreground, text-marca, text-destructive, border-border...).
+  PROHIBIDO usar colores sueltos de Tailwind (bg-blue-500, text-red-600).
+- Títulos y datos que deciden con la clase `titular`; etiquetas de marca
+  con `rotulo`. Nada de kickers arriba de los títulos.
+- Todo lo tocable mide 44 px o más. El estado del socio va escrito con
+  palabras, nunca solo con color.
+- Grano (`grano`) y trazo bermellón (`Trazo`) solo en marca y estados
+  vacíos, nunca en pantallas de trabajo.

@@ -7,9 +7,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --color-marca: var(--marca);
+  --color-estado-ok: var(--estado-ok);
+  --color-estado-aviso: var(--estado-aviso);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,83 +50,133 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Mundo visual: afiche de velada (ver DESIGN.md). Hueso, tinta y un solo
+   bermellón para lo urgente. La base es de la marca madre; --marca es el
+   acento del rubro (gimnasios = bermellón). */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --hueso: oklch(0.93 0.012 80);
+  --hueso-claro: oklch(0.965 0.007 80);
+  --tinta: oklch(0.18 0.004 60);
+  --concreto: oklch(0.46 0.008 70);
+  --marca: oklch(0.57 0.21 29);
+
+  --background: var(--hueso);
+  --foreground: var(--tinta);
+  --card: var(--hueso-claro);
+  --card-foreground: var(--tinta);
+  --popover: var(--hueso-claro);
+  --popover-foreground: var(--tinta);
+  --primary: var(--tinta);
+  --primary-foreground: var(--hueso-claro);
+  --secondary: oklch(0.895 0.013 80);
+  --secondary-foreground: var(--tinta);
+  --muted: oklch(0.895 0.013 80);
+  --muted-foreground: var(--concreto);
+  --accent: oklch(0.895 0.013 80);
+  --accent-foreground: var(--tinta);
+  --destructive: oklch(0.52 0.2 29);
+  --estado-ok: oklch(0.47 0.11 150);
+  --estado-aviso: oklch(0.55 0.13 65);
+  --border: oklch(0.85 0.014 80);
+  --input: oklch(0.8 0.014 80);
+  --ring: var(--tinta);
+  --chart-1: var(--tinta);
+  --chart-2: var(--marca);
+  --chart-3: var(--concreto);
+  --chart-4: oklch(0.7 0.01 80);
+  --chart-5: oklch(0.85 0.014 80);
+  --radius: 0.25rem;
+  --sidebar: var(--hueso);
+  --sidebar-foreground: var(--tinta);
+  --sidebar-primary: var(--tinta);
+  --sidebar-primary-foreground: var(--hueso-claro);
+  --sidebar-accent: oklch(0.895 0.013 80);
+  --sidebar-accent-foreground: var(--tinta);
+  --sidebar-border: oklch(0.85 0.014 80);
+  --sidebar-ring: var(--tinta);
 }
 
+/* Noche: la misma tinta invertida. Hoy nada activa .dark; queda lista. */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: var(--tinta);
+  --foreground: var(--hueso);
+  --card: oklch(0.23 0.005 60);
+  --card-foreground: var(--hueso);
+  --popover: oklch(0.23 0.005 60);
+  --popover-foreground: var(--hueso);
+  --primary: var(--hueso);
+  --primary-foreground: var(--tinta);
+  --secondary: oklch(0.28 0.006 60);
+  --secondary-foreground: var(--hueso);
+  --muted: oklch(0.28 0.006 60);
+  --muted-foreground: oklch(0.72 0.01 80);
+  --accent: oklch(0.28 0.006 60);
+  --accent-foreground: var(--hueso);
+  --marca: oklch(0.64 0.2 31);
+  --destructive: oklch(0.66 0.19 29);
+  --estado-ok: oklch(0.7 0.13 150);
+  --estado-aviso: oklch(0.76 0.13 70);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: var(--hueso);
+  --sidebar: var(--tinta);
+  --sidebar-foreground: var(--hueso);
+  --sidebar-primary: var(--hueso);
+  --sidebar-primary-foreground: var(--tinta);
+  --sidebar-accent: oklch(0.28 0.006 60);
+  --sidebar-accent-foreground: var(--hueso);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: var(--hueso);
+}
+
+/* Titular de afiche: nombres, números y títulos de sección. */
+@utility titular {
+  font-stretch: 62%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums lining-nums;
+  text-wrap: balance;
+}
+
+/* Rótulo expandido con aire, como el nombre bajo el titular. */
+@utility rotulo {
+  font-stretch: 125%;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.6875rem;
+  line-height: 1.2;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
   html {
     @apply font-sans;
+    scrollbar-color: var(--concreto) transparent;
   }
+  body {
+    @apply bg-background text-foreground;
+    caret-color: var(--marca);
+  }
+  ::selection {
+    background: var(--tinta);
+    color: var(--hueso-claro);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* Grano de impresión: solo en superficies de marca (login, landing), nunca en
+   pantallas de trabajo. SVG en línea, sin pedir archivos. */
+@utility grano {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }

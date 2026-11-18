@@ -7,7 +7,7 @@ import { requerirRol } from "@/lib/auth/contexto";
 async function ContenidoSocios() {
   await requerirRol("/socios");
   return (
-    <main className="flex flex-1 items-center justify-center p-4 md:p-8">
+    <main className="flex flex-1 flex-col px-4 pt-8 pb-10 md:px-10 md:pt-12">
       <EstadoVacio
         icono={ICONOS_RUTAS["/socios"]}
         titulo="Socios"
