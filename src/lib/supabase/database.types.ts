@@ -5,7 +5,79 @@ export type Database = {
   
   "public": {
           Tables: {
-            "tenant_users": {
+            "pagos": {
+                  Row: {
+                    "fecha_inicio": string,"fecha_vencimiento": string,"id": string,"metodo": string,"monto_bs": number,"paid_at": string,"plan_id": string,"registrado_por": string,"socio_id": string,"tenant_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "fecha_inicio": string,"fecha_vencimiento": string,"id"?: string,"metodo": string,"monto_bs": number,"paid_at"?: string,"plan_id": string,"registrado_por": string,"socio_id": string,"tenant_id": string
+                  }
+                  Update: {
+                    "fecha_inicio"?: string,"fecha_vencimiento"?: string,"id"?: string,"metodo"?: string,"monto_bs"?: number,"paid_at"?: string,"plan_id"?: string,"registrado_por"?: string,"socio_id"?: string,"tenant_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "pagos_plan_id_tenant_id_fkey"
+      columns: ["plan_id","tenant_id"]
+isOneToOne: false
+      referencedRelation: "planes"
+      referencedColumns: ["id","tenant_id"]
+    },{
+      foreignKeyName: "pagos_socio_id_tenant_id_fkey"
+      columns: ["socio_id","tenant_id"]
+isOneToOne: false
+      referencedRelation: "socios"
+      referencedColumns: ["id","tenant_id"]
+    },{
+      foreignKeyName: "pagos_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"planes": {
+                  Row: {
+                    "activo": boolean,"created_at": string,"duracion_cantidad": number,"duracion_unidad": string,"id": string,"nombre": string,"precio_bs": number,"tenant_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activo"?: boolean,"created_at"?: string,"duracion_cantidad": number,"duracion_unidad": string,"id"?: string,"nombre": string,"precio_bs": number,"tenant_id": string
+                  }
+                  Update: {
+                    "activo"?: boolean,"created_at"?: string,"duracion_cantidad"?: number,"duracion_unidad"?: string,"id"?: string,"nombre"?: string,"precio_bs"?: number,"tenant_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "planes_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"socios": {
+                  Row: {
+                    "created_at": string,"documento": string | null,"estado": string,"fecha_vencimiento_actual": string | null,"id": string,"nombre_completo": string,"telefono_whatsapp": string,"tenant_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"documento"?: string | null,"estado"?: string,"fecha_vencimiento_actual"?: string | null,"id"?: string,"nombre_completo": string,"telefono_whatsapp": string,"tenant_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"documento"?: string | null,"estado"?: string,"fecha_vencimiento_actual"?: string | null,"id"?: string,"nombre_completo"?: string,"telefono_whatsapp"?: string,"tenant_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "socios_tenant_id_fkey"
+      columns: ["tenant_id"]
+isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"tenant_users": {
                   Row: {
                     "activo": boolean,"created_at": string,"id": string,"rol": string,"tenant_id": string,"user_id": string
                   }
@@ -45,7 +117,33 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "calcular_periodo":
+{ Args: { "p_cantidad": number,"p_hoy": string,"p_unidad": string,"p_vencimiento_actual": string }; Returns: {
+              "fecha_inicio": string,"fecha_vencimiento": string
+            }[]
+                           },
+"hoy_la_paz":
+{ Args: { "p_ahora"?: string }; Returns: string
+                           },
+"registrar_pago":
+{ Args: { "p_metodo": string,"p_monto_bs"?: number,"p_plan_id": string,"p_socio_id": string }; Returns: {
+              "fecha_inicio": string,
+"fecha_vencimiento": string,
+"id": string,
+"metodo": string,
+"monto_bs": number,
+"paid_at": string,
+"plan_id": string,
+"registrado_por": string,
+"socio_id": string,
+"tenant_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "pagos"
+        isOneToOne: true
+        isSetofReturn: false
+      } }
           }
           Enums: {
             [_ in never]: never

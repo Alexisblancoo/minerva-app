@@ -36,7 +36,7 @@ export async function createFixture(): Promise<IntegrationFixture> {
       if (created.error) throw created.error;
       userIds.push(created.data.user.id);
       const tenantId = tenantIds[index < 2 ? 0 : 1];
-      if (!tenantId) throw new Error("No se cre? el tenant esperado");
+      if (!tenantId) throw new Error("No se creó el tenant esperado");
       const membership = await admin.from("tenant_users").insert({ tenant_id: tenantId, user_id: created.data.user.id, rol });
       if (membership.error) throw membership.error;
       const client = createClient<Database>(url, anonKey, { auth: { persistSession: false } });
@@ -58,9 +58,14 @@ export async function createFixture(): Promise<IntegrationFixture> {
     ownerB: clients[2]!,
     receptionB: clients[3]!,
     userIds,
+    // Primero los gimnasios: el borrado en cascada se lleva los pagos, que
+    // apuntan al usuario que los registró y, si no, impiden borrarlo.
     cleanup: async () => {
-      await Promise.all(userIds.map((id) => admin.auth.admin.deleteUser(id)));
-      await admin.from("tenants").delete().in("id", tenantIds);
+      const tenants = await admin.from("tenants").delete().in("id", tenantIds);
+      if (tenants.error) throw tenants.error;
+      const borrados = await Promise.all(userIds.map((id) => admin.auth.admin.deleteUser(id)));
+      const fallo = borrados.find((r) => r.error);
+      if (fallo?.error) throw fallo.error;
     },
   };
 }
