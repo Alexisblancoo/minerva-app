@@ -40,19 +40,19 @@ export function MenuUsuario({ email }: MenuUsuarioProps) {
     <details ref={detailsRef} className="group relative shrink-0">
       <summary
         aria-label={`Cuenta (${email})`}
-        className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-2 rounded-lg px-2.5 text-sm font-medium text-foreground transition-colors select-none hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden"
+        className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center gap-2 rounded-md px-2.5 text-sm font-medium text-background transition-colors select-none hover:bg-background/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background [&::-webkit-details-marker]:hidden"
       >
-        <User className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <User className="size-4 shrink-0 text-background/70" aria-hidden="true" />
         <span className="hidden max-w-48 truncate sm:inline">{email}</span>
         <ChevronDown
-          className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+          className="size-4 shrink-0 text-background/70 transition-transform group-open:rotate-180"
           aria-hidden="true"
         />
       </summary>
 
-      <div className="absolute right-0 z-40 mt-1.5 w-64 max-w-[calc(100vw-2rem)] rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-sm">
+      <div className="absolute right-0 z-40 mt-1.5 w-64 max-w-[calc(100vw-2rem)] rounded-md border border-border bg-popover p-1.5 text-popover-foreground shadow-[0_8px_24px_-12px_oklch(0.18_0.004_60/0.35)]">
         <div className="border-b border-border px-2.5 py-2">
-          <p className="text-xs text-muted-foreground">Cuenta</p>
+          <p className="rotulo text-muted-foreground">Cuenta</p>
           <p className="truncate text-sm font-medium text-foreground" title={email}>
             {email}
           </p>

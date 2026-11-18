@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Trazo } from "@/components/app/trazo";
 
 type EstadoVacioProps = {
   icono: LucideIcon;
@@ -7,26 +7,21 @@ type EstadoVacioProps = {
   descripcion: string;
 };
 
-export function EstadoVacio({
-  icono: Icono,
-  titulo,
-  descripcion,
-}: EstadoVacioProps) {
+/**
+ * Pantalla vacía de una sección: el título como titular de afiche, el trazo
+ * bermellón debajo y una línea que dice qué va a haber acá. Sin tarjeta.
+ */
+export function EstadoVacio({ icono: Icono, titulo, descripcion }: EstadoVacioProps) {
   return (
-    <Card className="w-full max-w-md border-border shadow-none">
-      <CardContent className="flex flex-col items-center gap-4 py-6 text-center">
-        <div className="flex size-12 items-center justify-center rounded-full bg-muted text-primary">
-          <Icono className="size-6" aria-hidden="true" />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <h1 className="text-xl font-semibold tracking-tight text-foreground">
-            {titulo}
-          </h1>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {descripcion}
-          </p>
-        </div>
-      </CardContent>
-    </Card>
+    <section className="flex flex-col gap-5">
+      <div className="flex flex-col gap-3">
+        <h1 className="titular text-[clamp(3rem,14vw,5.5rem)] text-foreground">{titulo}</h1>
+        <Trazo className="h-3.5 w-32" />
+      </div>
+      <p className="flex max-w-[34ch] items-start gap-3 text-base leading-relaxed text-muted-foreground">
+        <Icono className="mt-1 size-4 shrink-0 text-foreground" aria-hidden="true" />
+        <span>{descripcion}</span>
+      </p>
+    </section>
   );
 }

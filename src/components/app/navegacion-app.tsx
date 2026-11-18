@@ -13,6 +13,7 @@ type NavegacionAppProps = {
 export function NavegacionApp({ rol }: NavegacionAppProps) {
   const pathname = usePathname();
   const rutasVisibles = RUTAS.filter((ruta) => puedeVer(rol, ruta.href));
+  const esActiva = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <>
@@ -21,18 +22,16 @@ export function NavegacionApp({ rol }: NavegacionAppProps) {
           <ul className="flex flex-col gap-1">
             {rutasVisibles.map((ruta) => {
               const Icono = ICONOS_RUTAS[ruta.href];
-              const activo =
-                pathname === ruta.href || pathname.startsWith(`${ruta.href}/`);
-
+              const activo = esActiva(ruta.href);
               return (
                 <li key={ruta.href}>
                   <Link
                     href={ruta.href}
                     aria-current={activo ? "page" : undefined}
                     className={cn(
-                      "flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                      "flex min-h-11 items-center gap-3 rounded-md px-3 text-[0.95rem] font-semibold transition-colors",
                       activo
-                        ? "bg-primary text-primary-foreground"
+                        ? "bg-foreground text-background"
                         : "text-muted-foreground hover:bg-muted hover:text-foreground",
                     )}
                   >
@@ -53,26 +52,25 @@ export function NavegacionApp({ rol }: NavegacionAppProps) {
         <ul className="grid h-16 auto-cols-fr grid-flow-col">
           {rutasVisibles.map((ruta) => {
             const Icono = ICONOS_RUTAS[ruta.href];
-            const activo =
-              pathname === ruta.href || pathname.startsWith(`${ruta.href}/`);
-
+            const activo = esActiva(ruta.href);
             return (
               <li key={ruta.href} className="min-w-0">
                 <Link
                   href={ruta.href}
                   aria-current={activo ? "page" : undefined}
                   className={cn(
-                    "flex h-full min-h-11 flex-col items-center justify-center gap-1 px-1 text-xs transition-colors",
-                    activo
-                      ? "font-semibold text-primary"
-                      : "font-medium text-muted-foreground hover:text-foreground",
+                    "flex h-full min-h-11 flex-col items-center justify-center gap-1 px-1 text-[0.7rem] transition-colors",
+                    activo ? "font-bold text-foreground" : "font-medium text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  <Icono
-                    className="size-5 shrink-0"
-                    strokeWidth={activo ? 2.25 : 1.75}
-                    aria-hidden="true"
-                  />
+                  <span
+                    className={cn(
+                      "flex h-7 w-12 items-center justify-center rounded-md transition-colors",
+                      activo && "bg-foreground text-background",
+                    )}
+                  >
+                    <Icono className="size-5 shrink-0" strokeWidth={activo ? 2.25 : 1.75} aria-hidden="true" />
+                  </span>
                   <span className="max-w-full truncate">{ruta.titulo}</span>
                 </Link>
               </li>
