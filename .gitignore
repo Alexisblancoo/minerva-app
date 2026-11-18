@@ -44,3 +44,6 @@ next-env.d.ts
 # Supabase CLI
 supabase/.temp
 supabase/.branches
+
+# Capturas del navegador automatico
+.playwright-mcp/
