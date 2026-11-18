@@ -1,11 +1,15 @@
 import { FormularioLogin } from "@/app/login/formulario-login";
 import { Trazo } from "@/components/app/trazo";
+import Image from "next/image";
 
 export default function LoginPage() {
   return (
     <main className="flex flex-1 flex-col md:grid md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
       <section className="grano flex flex-col justify-between gap-10 bg-foreground px-6 pt-10 pb-8 text-background md:min-h-dvh md:px-12 md:py-14">
-        <p className="rotulo text-background/70">Minerva</p>
+        <div className="flex items-center gap-3">
+          <Image src="/marca/isotipo-hueso.png" alt="Minerva" width={40} height={40} />
+          <span className="rotulo text-background/70">Minerva</span>
+        </div>
         <div className="flex flex-col gap-4">
           <p className="titular text-[13vw] md:text-[clamp(4rem,6.5vw,7.5rem)]">
             Mensualidades

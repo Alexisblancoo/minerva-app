@@ -4,14 +4,14 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Minerva",
     short_name: "Minerva",
-    description: "Gestión para gimnasios",
+    description: "Mensualidades cobradas para gimnasios",
     lang: "es",
     start_url: "/",
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#ffffff",
-    theme_color: "#171717",
+    background_color: "#131110",
+    theme_color: "#131110",
     icons: [
       {
         src: "/icons/icon-192.png",

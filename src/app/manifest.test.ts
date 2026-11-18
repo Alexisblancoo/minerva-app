@@ -15,6 +15,9 @@ describe("PWA manifest y service worker", () => {
     expect(data.start_url).toBe("/");
     expect(data.display).toBe("standalone");
     expect(data.lang).toBe("es");
+    expect(data.description).toBe("Mensualidades cobradas para gimnasios");
+    expect(data.background_color).toBe("#131110");
+    expect(data.theme_color).toBe("#131110");
   });
 
   test("incluye iconos 192x192, 512x512 y maskable con archivos existentes en public/", () => {
