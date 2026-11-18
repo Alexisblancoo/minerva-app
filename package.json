@@ -12,7 +12,8 @@
     "test:integration": "vitest run --config vitest.integration.config.ts",
     "db:types": "node scripts/db-types.mjs",
     "admin:alta": "node scripts/admin/alta-gimnasio.ts",
-    "admin:demo": "node scripts/admin/demo.ts"
+    "admin:demo": "node scripts/admin/demo.ts",
+    "marca:imagenes": "node scripts/marca/generar-imagenes.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -36,6 +37,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "sharp": "0.35.5",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.0"
