@@ -24,7 +24,10 @@ export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const publico = pathname === "/login" || pathname === "/sin-acceso";
   let destino: URL | null = null;
-  if (!data.user && !publico) destino = new URL("/login", request.url);
+  // Las rutas /api/ renuevan la sesión pero no se redirigen: cada una
+  // responde 401 en JSON (una redirección le daría HTML al fetch).
+  const esApi = pathname.startsWith("/api/");
+  if (!data.user && !publico && !esApi) destino = new URL("/login", request.url);
   if (data.user && pathname === "/login") destino = new URL("/", request.url);
   if (!destino) return response;
 
