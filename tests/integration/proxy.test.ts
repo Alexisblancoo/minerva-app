@@ -13,6 +13,12 @@ describe("proxy de sesión", () => {
     }
   });
 
+  it("no redirige las rutas /api/ sin sesión: las deja responder 401", async () => {
+    const response = await proxy(new NextRequest("http://localhost/api/socios/buscar?q=ma"));
+    expect(response.status).toBe(200);
+    expect(response.headers.get("location")).toBeNull();
+  });
+
   it("excluye los recursos de PWA y estáticos del matcher", () => {
     const matcher = config.matcher[0];
     if (!matcher) throw new Error("Falta el matcher");

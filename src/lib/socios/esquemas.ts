@@ -21,3 +21,11 @@ export const esquemaBusqueda = z.object({ q: z.string().trim().max(60, "Usá has
 export function limpiarBusqueda(q: string): string {
   return q.replace(/[^\p{L}\p{N} .'-]/gu, "").replace(/\s+/g, " ").trim();
 }
+
+export function sinAcentos(texto: string): string {
+  return texto
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .replace(/ñ/giu, "n")
+    .toLowerCase();
+}

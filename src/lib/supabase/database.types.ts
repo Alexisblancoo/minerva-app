@@ -59,17 +59,23 @@ isOneToOne: false
                   ]
                 },"socios": {
                   Row: {
-                    "created_at": string,"documento": string | null,"estado": string,"fecha_vencimiento_actual": string | null,"id": string,"nombre_completo": string,"telefono_whatsapp": string,"tenant_id": string
+                    "created_at": string,"documento": string | null,"estado": string,"fecha_vencimiento_actual": string | null,"id": string,"nombre_busqueda": string | null,"nombre_completo": string,"plan_actual_id": string | null,"telefono_whatsapp": string,"tenant_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"documento"?: string | null,"estado"?: string,"fecha_vencimiento_actual"?: string | null,"id"?: string,"nombre_completo": string,"telefono_whatsapp": string,"tenant_id": string
+                    "created_at"?: string,"documento"?: string | null,"estado"?: string,"fecha_vencimiento_actual"?: string | null,"id"?: string,"nombre_busqueda"?: never,"nombre_completo": string,"plan_actual_id"?: string | null,"telefono_whatsapp": string,"tenant_id": string
                   }
                   Update: {
-                    "created_at"?: string,"documento"?: string | null,"estado"?: string,"fecha_vencimiento_actual"?: string | null,"id"?: string,"nombre_completo"?: string,"telefono_whatsapp"?: string,"tenant_id"?: string
+                    "created_at"?: string,"documento"?: string | null,"estado"?: string,"fecha_vencimiento_actual"?: string | null,"id"?: string,"nombre_busqueda"?: never,"nombre_completo"?: string,"plan_actual_id"?: string | null,"telefono_whatsapp"?: string,"tenant_id"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "socios_plan_actual_tenant_fkey"
+      columns: ["plan_actual_id","tenant_id"]
+isOneToOne: false
+      referencedRelation: "planes"
+      referencedColumns: ["id","tenant_id"]
+    },{
       foreignKeyName: "socios_tenant_id_fkey"
       columns: ["tenant_id"]
 isOneToOne: false
@@ -143,7 +149,12 @@ isOneToOne: false
         to: "pagos"
         isOneToOne: true
         isSetofReturn: false
-      } }
+      } },
+"resumen_panel":
+{ Args: { "p_hoy"?: string,"p_tenant_id": string }; Returns: {
+              "hoy": string,"ingresos_mes_anterior_bs": number,"ingresos_mes_bs": number,"pagos_mes": number,"socios_activos": number,"vencen_semana": number,"vencidos": number
+            }[]
+                           }
           }
           Enums: {
             [_ in never]: never
