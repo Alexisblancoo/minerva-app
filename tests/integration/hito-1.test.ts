@@ -166,7 +166,7 @@ describe.skipIf(!BASE_URL)("Hito 1: rutas con el servidor de Next corriendo", ()
   it("recepción de A no recibe el contenido de /panel ni de /ajustes", async () => {
     const { recepcionA } = fixture();
     const protegidas = [
-      { href: "/panel", titulo: "Panel del gimnasio" },
+      { href: "/panel", titulo: "Ingresos del mes" },
       { href: "/ajustes", titulo: "Ajustes" },
     ] as const;
     for (const { href, titulo } of protegidas) {
@@ -189,7 +189,7 @@ describe.skipIf(!BASE_URL)("Hito 1: rutas con el servidor de Next corriendo", ()
   it("dueño de A entra a /panel y /ajustes y ve sus títulos", async () => {
     const { duenoA } = fixture();
     for (const { href, titulo } of [
-      { href: "/panel", titulo: "Panel del gimnasio" },
+      { href: "/panel", titulo: "Ingresos del mes" },
       { href: "/ajustes", titulo: "Ajustes" },
     ] as const) {
       const respuesta = await pedir(href, duenoA.cookieHeader);
