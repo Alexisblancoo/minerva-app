@@ -220,6 +220,17 @@ async function ContenidoPanel() {
           )}
         </section>
 
+        <div className="flex flex-col gap-2">
+          <Button asChild variant="outline" className="h-11 w-full">
+            <a href={`/api/pagos/exportar?${new URLSearchParams({ mes: resumen.hoy.slice(0, 7) })}`} download>
+              Descargar pagos de {nombreMes}
+            </a>
+          </Button>
+          <p className="text-sm text-muted-foreground">
+            Se abre en Excel. Sirve para tu contador.
+          </p>
+        </div>
+
         <p className="text-sm tabular-nums text-muted-foreground">
           Activos: {resumen.sociosActivos} socios
         </p>

@@ -1,6 +1,7 @@
 import { esquemaPago } from "./esquemas";
 import { exito, fallo, mapearError, type ClienteDatos } from "@/lib/datos/comun";
 import type { Resultado } from "@/lib/datos/resultado";
+import { rangoDelMes, type FilaExportable } from "./exportar";
 export type PagoRegistrado = { id: string; fechaInicio: string; fechaVencimiento: string; montoBs: number };
 export type PagoResumen = { id: string; paidAt: string; montoBs: number; metodo: string; socioId: string; socioNombre: string; planNombre: string };
 export async function registrarPago(s: ClienteDatos, entrada: unknown): Promise<Resultado<PagoRegistrado>> {
@@ -21,4 +22,32 @@ export async function listarPagos(s: ClienteDatos, opciones: { limite?: number }
   const { data, error } = await s.from("pagos").select("id,paid_at,monto_bs,metodo,socio_id,socios(nombre_completo),planes(nombre)").order("paid_at", { ascending: false }).limit(opciones.limite ?? 50);
   if (error) return fallo(mapearError(error));
   return exito((data ?? []).flatMap(p => !p.socios || Array.isArray(p.socios) || !p.planes || Array.isArray(p.planes) ? [] : [{ id: p.id, paidAt: p.paid_at, montoBs: p.monto_bs, metodo: p.metodo, socioId: p.socio_id, socioNombre: p.socios.nombre_completo, planNombre: p.planes.nombre }]));
+}
+
+export async function listarPagosDelMes(s: ClienteDatos, mes: string): Promise<Resultado<FilaExportable[]>> {
+  let rango: ReturnType<typeof rangoDelMes>;
+  try {
+    rango = rangoDelMes(mes);
+  } catch {
+    return fallo("validacion");
+  }
+  const { data, error } = await s.from("pagos")
+    .select("paid_at,monto_bs,metodo,fecha_inicio,fecha_vencimiento,socios(nombre_completo,documento),planes(nombre)")
+    .gte("paid_at", rango.desdeUtc)
+    .lt("paid_at", rango.hastaUtc)
+    .order("paid_at", { ascending: true });
+  if (error) return fallo(mapearError(error));
+  return exito((data ?? []).flatMap((pago) => {
+    if (!pago.socios || Array.isArray(pago.socios) || !pago.planes || Array.isArray(pago.planes)) return [];
+    return [{
+      paidAt: pago.paid_at,
+      socioNombre: pago.socios.nombre_completo,
+      documento: pago.socios.documento,
+      planNombre: pago.planes.nombre,
+      montoBs: pago.monto_bs,
+      metodo: pago.metodo,
+      fechaInicio: pago.fecha_inicio,
+      fechaVencimiento: pago.fecha_vencimiento,
+    }];
+  }));
 }
